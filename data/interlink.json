@@ -1,0 +1,1957 @@
+{
+  "sequence": 18,
+  "current_shift": "SHIFT-0-TONIGHT",
+  "advisories": [
+    {
+      "id": "ADV-DCP710-R1",
+      "code": "FIC-BARCODE-DCP710",
+      "revision": 1,
+      "title": "Fictional barcode decoder advisory (withdrawn revision)",
+      "status": "WITHDRAWN",
+      "part_numbers": [
+        "DCP-710"
+      ],
+      "affected_range": [
+        ">=1.0.0",
+        "<1.9.0"
+      ],
+      "fixed_version": "1.9.0",
+      "enablement": "FUNCTION_ENABLED",
+      "accepted_routes": [
+        "REPLACED_NEW_PROCESS",
+        "FUNCTIONS_DISABLED"
+      ],
+      "note": "Initial paper bulletin; upper bound later found to be wrong.",
+      "issued_at": "SHIFT-YESTERDAY",
+      "successor_id": "ADV-DCP710-R2",
+      "withdrawn_reason": "Supplier withdrew R1 and corrected the affected version interval.",
+      "withdrawn_at": "SHIFT-0-TONIGHT"
+    },
+    {
+      "id": "ADV-DCP710-R2",
+      "code": "FIC-BARCODE-DCP710",
+      "revision": 2,
+      "title": "Fictional barcode decoder advisory (corrected revision)",
+      "status": "ACTIVE",
+      "part_numbers": [
+        "DCP-710"
+      ],
+      "affected_range": [
+        ">=1.0.0",
+        "<2.0.0"
+      ],
+      "fixed_version": "2.0.0",
+      "enablement": "FUNCTION_ENABLED",
+      "accepted_routes": [
+        "REPLACED_NEW_PROCESS",
+        "FUNCTIONS_DISABLED"
+      ],
+      "note": "Correction includes 1.9.x subcomponents and expressly requires the old process to exit before replacement evidence is accepted.",
+      "issued_at": "SHIFT-0-TONIGHT",
+      "successor_id": null,
+      "withdrawn_reason": null
+    }
+  ],
+  "machines": [
+    {
+      "machine_no": "TERM-JIA",
+      "label": "甲桌条码终端",
+      "desk": "DESK-JIA",
+      "service": {
+        "tonight_demand": 40,
+        "manual_capacity": {
+          "tonight": 20,
+          "SHIFT-1-FRI-AM": 0
+        },
+        "safe_manual": true,
+        "closed_shifts": [
+          "SHIFT-1-FRI-AM",
+          "SHIFT-2-FRI-PM"
+        ],
+        "appointments": {},
+        "manual_backup": {},
+        "control_through_shift": "SHIFT-2-FRI-PM",
+        "next_window": "WINDOW-NEXT-AFTER-TWO-SHIFTS",
+        "control_reason": "正在接待且有安全人工通道；明天该桌休息",
+        "window_reason": ""
+      }
+    },
+    {
+      "machine_no": "TERM-YI",
+      "label": "乙桌条码终端",
+      "desk": "DESK-YI",
+      "service": {
+        "tonight_demand": 0,
+        "can_stop_tonight": true,
+        "appointments": {
+          "SHIFT-1-FRI-AM": 10
+        },
+        "manual_capacity": {
+          "SHIFT-1-FRI-AM": 0
+        },
+        "manual_backup": {
+          "SHIFT-1-FRI-AM": false
+        },
+        "safe_manual": false,
+        "promise_from_shift": "SHIFT-1-FRI-AM",
+        "promise": "Ten booked morning items recorded normally after process receipt.",
+        "window_reason": "明早十件已约且当前无替班/人工代录"
+      }
+    },
+    {
+      "machine_no": "TERM-BING",
+      "label": "不停业单读终端（丙）",
+      "desk": "MOBILE-COUNTER",
+      "service": {
+        "cannot_stop_service": true,
+        "spare_no": "SPARE-BING-1",
+        "order_kind": "NO_DOWNTIME_REPLACE"
+      }
+    },
+    {
+      "machine_no": "LINK-JIA-A",
+      "label": "甲班发送终端（旧桥）",
+      "desk": "DESK-JIA-LINK",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-JIA-B",
+      "label": "甲班接收终端（旧桥）",
+      "desk": "DESK-JIA-LINK",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-YI-SEND",
+      "label": "乙班发送终端",
+      "desk": "DESK-YI-LINK",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-YI-RECV-OLD",
+      "label": "乙班原接收终端（已换下）",
+      "desk": "DESK-YI-LINK",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-YI-RECV-BAK",
+      "label": "乙班备用接收终端（本次只收蓝）",
+      "desk": "DESK-YI-LINK",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-COMBO-S",
+      "label": "新组合发送机",
+      "desk": "DESK-COMBO",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-COMBO-R",
+      "label": "新组合接收机",
+      "desk": "DESK-COMBO",
+      "service": {}
+    },
+    {
+      "machine_no": "LINK-V2-ONLY",
+      "label": "只认新分类的接收端",
+      "desk": "DESK-PROBE",
+      "service": {}
+    }
+  ],
+  "inventory_reports": [
+    {
+      "id": "INV-JIA-YDAY-OPEN",
+      "seq": 1,
+      "machine_no": "TERM-JIA",
+      "captured_at": "SHIFT-YESTERDAY",
+      "reporter": "closing-count",
+      "whole_model": "DeskBar X9",
+      "whole_version": "7.2.0-fictional",
+      "components": [
+        {
+          "uid": "JIA-batch",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "BATCH_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 4101,
+              "running_version": "1.8.4",
+              "state": "RUNNING"
+            }
+          ]
+        },
+        {
+          "uid": "JIA-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 4102,
+              "running_version": "1.8.4",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-JIA-YDAY-MANUAL",
+      "seq": 2,
+      "machine_no": "TERM-JIA",
+      "captured_at": "SHIFT-YESTERDAY",
+      "reporter": "supervisor-paper-check",
+      "whole_model": "DeskBar X9",
+      "whole_version": "7.2.0-fictional",
+      "components": [
+        {
+          "uid": "JIA-batch",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "BATCH_READ",
+          "calls_part": true,
+          "function_enabled": false,
+          "processes": [
+            {
+              "pid": 4101,
+              "running_version": "1.8.4",
+              "state": "EXITED"
+            }
+          ]
+        },
+        {
+          "uid": "JIA-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": false,
+          "processes": [
+            {
+              "pid": 4102,
+              "running_version": "1.8.4",
+              "state": "EXITED"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-JIA-TONIGHT-CHECK",
+      "seq": 3,
+      "machine_no": "TERM-JIA",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "opening-count",
+      "whole_model": "DeskBar X9",
+      "whole_version": "7.2.0-fictional",
+      "components": [
+        {
+          "uid": "JIA-batch",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "BATCH_READ",
+          "calls_part": true,
+          "function_enabled": false,
+          "processes": [
+            {
+              "pid": 4101,
+              "running_version": "1.8.4",
+              "state": "EXITED"
+            }
+          ]
+        },
+        {
+          "uid": "JIA-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": false,
+          "processes": [
+            {
+              "pid": 4102,
+              "running_version": "1.8.4",
+              "state": "EXITED"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-YI-OPEN",
+      "seq": 4,
+      "machine_no": "TERM-YI",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "pre-window-count",
+      "whole_model": "DeskBar X9",
+      "whole_version": "7.2.0-fictional",
+      "components": [
+        {
+          "uid": "YI-batch",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "BATCH_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 5101,
+              "running_version": "1.8.4",
+              "state": "RUNNING"
+            }
+          ]
+        },
+        {
+          "uid": "YI-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.8.4",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 5102,
+              "running_version": "1.8.4",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-YI-NEW-PROCESS",
+      "seq": 5,
+      "machine_no": "TERM-YI",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "post-replacement-process-count",
+      "whole_model": "DeskBar X9",
+      "whole_version": "7.2.0-fictional",
+      "components": [
+        {
+          "uid": "YI-batch",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "2.0.1-fictional",
+          "function": "BATCH_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 5101,
+              "running_version": "1.8.4",
+              "state": "EXITED"
+            },
+            {
+              "pid": 5201,
+              "running_version": "2.0.1-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        },
+        {
+          "uid": "YI-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "2.0.1-fictional",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 5102,
+              "running_version": "1.8.4",
+              "state": "EXITED"
+            },
+            {
+              "pid": 5202,
+              "running_version": "2.0.1-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": "New PIDs and process executable versions checked against paper receipt."
+    },
+    {
+      "id": "INV-BING-OPEN",
+      "seq": 6,
+      "machine_no": "TERM-BING",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "roving-count",
+      "whole_model": "QuickScan PaperOnly",
+      "whole_version": "4.0.0-fictional",
+      "components": [
+        {
+          "uid": "BING-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.9.4",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 6101,
+              "running_version": "1.9.4",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-BING-CORRECTED-COUNT",
+      "seq": 7,
+      "machine_no": "TERM-BING",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "field-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "BING-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "2.0.0-fictional",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 6101,
+              "running_version": "1.9.4",
+              "state": "EXITED"
+            },
+            {
+              "pid": 6201,
+              "running_version": "2.0.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": "No separate repair receipt; process inventory is the receipt."
+    },
+    {
+      "id": "INV-BING-ROLLBACK",
+      "seq": 8,
+      "machine_no": "TERM-BING",
+      "captured_at": "SHIFT-0-TONIGHT-LATER",
+      "reporter": "repeat-process-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "BING-single",
+          "part_no": "DCP-710",
+          "name": "fictional barcode decoder module",
+          "installed_version": "1.9.4",
+          "function": "SINGLE_READ",
+          "calls_part": true,
+          "function_enabled": true,
+          "processes": [
+            {
+              "pid": 6201,
+              "running_version": "2.0.0-fictional",
+              "state": "EXITED"
+            },
+            {
+              "pid": 6301,
+              "running_version": "1.9.4",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": "Machine returned to the old decoder process/version."
+    },
+    {
+      "id": "INV-JIA-LINK-A",
+      "seq": 9,
+      "machine_no": "LINK-JIA-A",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "JIA-link-send",
+          "part_no": "IL-SEND-100",
+          "name": "fictional interlink practice module",
+          "installed_version": "1.4.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "LEGACY_V1",
+          "frame_formats": [
+            "V1_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 7101,
+              "running_version": "1.4.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-JIA-LINK-B",
+      "seq": 10,
+      "machine_no": "LINK-JIA-B",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "JIA-link-recv",
+          "part_no": "IL-RECV-100",
+          "name": "fictional interlink practice module",
+          "installed_version": "1.4.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "LEGACY_V1",
+          "frame_formats": [
+            "V1_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 7102,
+              "running_version": "1.4.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-YI-SEND",
+      "seq": 11,
+      "machine_no": "LINK-YI-SEND",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "YI-send",
+          "part_no": "IL-SEND-200",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.1.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 8101,
+              "running_version": "2.1.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-YI-RECV-OLD",
+      "seq": 12,
+      "machine_no": "LINK-YI-RECV-OLD",
+      "captured_at": "SHIFT-YESTERDAY",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "YI-recv-old",
+          "part_no": "IL-RECV-200",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.0.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 8102,
+              "running_version": "2.0.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-YI-RECV-BAK",
+      "seq": 13,
+      "machine_no": "LINK-YI-RECV-BAK",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "YI-recv-bak",
+          "part_no": "IL-RECV-210",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.2.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 8202,
+              "running_version": "2.2.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-COMBO-S",
+      "seq": 14,
+      "machine_no": "LINK-COMBO-S",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "COMBO-send",
+          "part_no": "IL-SEND-200",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.1.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 9101,
+              "running_version": "2.1.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-COMBO-R",
+      "seq": 15,
+      "machine_no": "LINK-COMBO-R",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "COMBO-recv",
+          "part_no": "IL-RECV-210",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.2.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 9102,
+              "running_version": "2.2.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-V2-ONLY",
+      "seq": 16,
+      "machine_no": "LINK-V2-ONLY",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "interlink-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "v2-only",
+          "part_no": "IL-RECV-210",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.2.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 8301,
+              "running_version": "2.2.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": ""
+    },
+    {
+      "id": "INV-COMBO-S-ROLLBACK",
+      "seq": 17,
+      "machine_no": "LINK-COMBO-S",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "rollback-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "COMBO-send",
+          "part_no": "IL-SEND-200",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.1.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 9101,
+              "running_version": "2.1.0-fictional",
+              "state": "EXITED"
+            },
+            {
+              "pid": 9001,
+              "running_version": "1.4.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": "老进程一代回到清点中；只动了发送机一台"
+    },
+    {
+      "id": "INV-COMBO-S-RESTORED",
+      "seq": 18,
+      "machine_no": "LINK-COMBO-S",
+      "captured_at": "SHIFT-0-TONIGHT",
+      "reporter": "restored-count",
+      "whole_model": "",
+      "whole_version": "",
+      "components": [
+        {
+          "uid": "COMBO-send",
+          "part_no": "IL-SEND-200",
+          "name": "fictional interlink practice module",
+          "installed_version": "2.1.0-fictional",
+          "function": "PRACTICE_TRANSFER",
+          "calls_part": true,
+          "function_enabled": true,
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "processes": [
+            {
+              "pid": 9101,
+              "running_version": "2.1.0-fictional",
+              "state": "RUNNING"
+            }
+          ]
+        }
+      ],
+      "raw_note": "实机清点还原到 CRD-COMBO 绑定的那一代"
+    }
+  ],
+  "repair_receipts": [
+    {
+      "id": "RR-YI-WINDOW",
+      "machine_no": "TERM-YI",
+      "completed_at": "SHIFT-0-TONIGHT",
+      "action": "REPLACE_DCP710",
+      "part_no": "DCP-710",
+      "from_version": "1.8.4",
+      "to_version": "2.0.1-fictional",
+      "covered_uids": [
+        "YI-batch",
+        "YI-single"
+      ],
+      "installer": "maintenance-desk",
+      "paper_ref": "window envelope 7",
+      "note": "One part/revision fitted to both decoder slots; old board tagged."
+    }
+  ],
+  "disablement_receipts": [
+    {
+      "id": "DIS-JIA-YDAY",
+      "machine_no": "TERM-JIA",
+      "issued_at": "SHIFT-YESTERDAY",
+      "covered_uids": [
+        "JIA-batch",
+        "JIA-single"
+      ],
+      "covered_functions": [
+        "BATCH_READ",
+        "SINGLE_READ"
+      ],
+      "durable": false,
+      "temporary": true,
+      "old_processes_stopped": true,
+      "control": "SIGNED_PAPER_SWITCHOFF_AND_MANUAL_QUEUE",
+      "valid_through_shift": "SHIFT-2-FRI-PM",
+      "paper_ref": "A-desk logbook p.18",
+      "note": "Both callers switched off; staff instructed not to relaunch decoder."
+    }
+  ],
+  "staffing_reports": [
+    {
+      "id": "STAFF-YI-AM-ORIGINAL",
+      "desk": "DESK-YI",
+      "shift": "SHIFT-1-FRI-AM",
+      "manual_backup_available": false,
+      "source": "duty-roster",
+      "reliable": true,
+      "note": "Ten appointments; no substitute/manual entry clerk."
+    },
+    {
+      "id": "STAFF-YI-AM-RUMOR",
+      "desk": "DESK-YI",
+      "shift": "SHIFT-1-FRI-AM",
+      "manual_backup_available": true,
+      "source": "unconfirmed-message",
+      "reliable": false,
+      "note": "Report changed twice; do not move the safety/window decision on this alone."
+    }
+  ],
+  "resource_events": [
+    {
+      "id": "RES-SPARE-RESERVED",
+      "resource_no": "SPARE-BING-1",
+      "event": "SPARE_RESERVED",
+      "machine_no": "TERM-BING",
+      "available": true,
+      "linked_machine": null,
+      "at": "SHIFT-0-TONIGHT",
+      "note": "Spare terminal makes a no-downtime replacement order supportable."
+    },
+    {
+      "id": "RES-SPARE-LOANED",
+      "resource_no": "SPARE-BING-1",
+      "event": "LOANED_OUT",
+      "machine_no": null,
+      "available": false,
+      "linked_machine": "TERM-OTHER-9",
+      "at": "SHIFT-0-TONIGHT",
+      "note": "Spare was only lent to another person; that does not remediate TERM-BING."
+    }
+  ],
+  "tickets": [
+    {
+      "id": "TKT-JIA",
+      "machine_no": "TERM-JIA",
+      "advisory_code": "FIC-BARCODE-DCP710",
+      "order_kind": "CONTROL_OR_REPLACE",
+      "status": "MITIGATED",
+      "opened_at": "SHIFT-0-TONIGHT",
+      "promise": {
+        "kind": "SAFE_MANUAL_CONTROL",
+        "status": "AVAILABLE",
+        "through_shift": "SHIFT-2-FRI-PM"
+      },
+      "items": [
+        {
+          "key": "installed:JIA-batch",
+          "kind": "INSTALLED_COMPONENT",
+          "uid": "JIA-batch",
+          "function": "BATCH_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-JIA-YDAY-OPEN",
+          "required_evidence": "A later full inventory showing the fixed part/version, or a signed durable disablement covering this function with the old process exited.",
+          "status": "OPEN",
+          "status_history": []
+        },
+        {
+          "key": "process:JIA-batch:4101",
+          "kind": "RUNNING_PROCESS",
+          "uid": "JIA-batch",
+          "pid": 4101,
+          "function": "BATCH_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-JIA-YDAY-OPEN",
+          "required_evidence": "An inventory/process receipt showing this PID exited and a new process running the corrected version.",
+          "status": "CLEARED",
+          "status_history": []
+        },
+        {
+          "key": "installed:JIA-single",
+          "kind": "INSTALLED_COMPONENT",
+          "uid": "JIA-single",
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-JIA-YDAY-OPEN",
+          "required_evidence": "A later full inventory showing the fixed part/version, or a signed durable disablement covering this function with the old process exited.",
+          "status": "OPEN",
+          "status_history": []
+        },
+        {
+          "key": "process:JIA-single:4102",
+          "kind": "RUNNING_PROCESS",
+          "uid": "JIA-single",
+          "pid": 4102,
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-JIA-YDAY-OPEN",
+          "required_evidence": "An inventory/process receipt showing this PID exited and a new process running the corrected version.",
+          "status": "CLEARED",
+          "status_history": []
+        }
+      ],
+      "note": "",
+      "status_history": [
+        {
+          "status": "OPEN",
+          "at": "SHIFT-0-TONIGHT",
+          "reason": "ticket opened"
+        },
+        {
+          "status": "MITIGATED",
+          "at": "SHIFT-YESTERDAY",
+          "reason": "time-boxed temporary control closure",
+          "closure_id": "CL-JIA-TMP-YDAY"
+        }
+      ],
+      "last_assessment": {
+        "active_advisory_id": "ADV-DCP710-R1",
+        "open_item_count": 2,
+        "can_close_final": false,
+        "can_close_temporary": true,
+        "eligible_final_routes": []
+      }
+    },
+    {
+      "id": "TKT-YI",
+      "machine_no": "TERM-YI",
+      "advisory_code": "FIC-BARCODE-DCP710",
+      "order_kind": "DOWNTIME_REPLACE",
+      "status": "CLOSED",
+      "opened_at": "SHIFT-0-TONIGHT",
+      "promise": {
+        "kind": "TONIGHT_WINDOW_REPLACE",
+        "status": "AVAILABLE",
+        "through_shift": "SHIFT-1-FRI-AM"
+      },
+      "items": [
+        {
+          "key": "installed:YI-batch",
+          "kind": "INSTALLED_COMPONENT",
+          "uid": "YI-batch",
+          "function": "BATCH_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-YI-OPEN",
+          "required_evidence": "A later full inventory showing the fixed part/version, or a signed durable disablement covering this function with the old process exited.",
+          "status": "CLEARED",
+          "status_history": []
+        },
+        {
+          "key": "process:YI-batch:5101",
+          "kind": "RUNNING_PROCESS",
+          "uid": "YI-batch",
+          "pid": 5101,
+          "function": "BATCH_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-YI-OPEN",
+          "required_evidence": "An inventory/process receipt showing this PID exited and a new process running the corrected version.",
+          "status": "CLEARED",
+          "status_history": []
+        },
+        {
+          "key": "installed:YI-single",
+          "kind": "INSTALLED_COMPONENT",
+          "uid": "YI-single",
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-YI-OPEN",
+          "required_evidence": "A later full inventory showing the fixed part/version, or a signed durable disablement covering this function with the old process exited.",
+          "status": "CLEARED",
+          "status_history": []
+        },
+        {
+          "key": "process:YI-single:5102",
+          "kind": "RUNNING_PROCESS",
+          "uid": "YI-single",
+          "pid": 5102,
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.8.4",
+          "first_seen_report": "INV-YI-OPEN",
+          "required_evidence": "An inventory/process receipt showing this PID exited and a new process running the corrected version.",
+          "status": "CLEARED",
+          "status_history": []
+        }
+      ],
+      "note": "",
+      "status_history": [
+        {
+          "status": "OPEN",
+          "at": "SHIFT-0-TONIGHT",
+          "reason": "ticket opened"
+        },
+        {
+          "status": "CLOSED",
+          "at": "SHIFT-0-TONIGHT",
+          "reason": "final closure via REPLACED_NEW_PROCESS",
+          "closure_id": "CL-YI-FINAL"
+        }
+      ],
+      "last_assessment": {
+        "active_advisory_id": "ADV-DCP710-R2",
+        "open_item_count": 0,
+        "can_close_final": true,
+        "can_close_temporary": false,
+        "eligible_final_routes": [
+          "REPLACED_NEW_PROCESS"
+        ]
+      }
+    },
+    {
+      "id": "TKT-BING",
+      "machine_no": "TERM-BING",
+      "advisory_code": "FIC-BARCODE-DCP710",
+      "order_kind": "NO_DOWNTIME_REPLACE",
+      "status": "OPEN",
+      "opened_at": "SHIFT-0-TONIGHT",
+      "promise": {
+        "kind": "NO_DOWNTIME_REPLACE",
+        "status": "IMPOSSIBLE",
+        "through_shift": null,
+        "reason": "Old process regressed and SPARE-BING-1 is loaned to TERM-OTHER-9.",
+        "options": [
+          "recover SPARE-BING-1 before promising hot swap",
+          "schedule a downtime replacement window"
+        ]
+      },
+      "items": [
+        {
+          "key": "installed:BING-single",
+          "kind": "INSTALLED_COMPONENT",
+          "uid": "BING-single",
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.9.4",
+          "first_seen_report": "INV-BING-OPEN",
+          "required_evidence": "A later full inventory showing the fixed part/version, or a signed durable disablement covering this function with the old process exited.",
+          "status": "OPEN",
+          "status_history": []
+        },
+        {
+          "key": "process:BING-single:6101",
+          "kind": "RUNNING_PROCESS",
+          "uid": "BING-single",
+          "pid": 6101,
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.9.4",
+          "first_seen_report": "INV-BING-OPEN",
+          "required_evidence": "An inventory/process receipt showing this PID exited and a new process running the corrected version.",
+          "status": "CLEARED",
+          "status_history": []
+        },
+        {
+          "key": "process:BING-single:6301",
+          "kind": "RUNNING_PROCESS",
+          "uid": "BING-single",
+          "pid": 6301,
+          "function": "SINGLE_READ",
+          "part_no": "DCP-710",
+          "affected_version": "1.9.4",
+          "first_seen_report": "INV-BING-ROLLBACK",
+          "required_evidence": "An inventory/process receipt showing this PID exited and a new process running the corrected version.",
+          "status": "OPEN",
+          "status_history": []
+        }
+      ],
+      "note": "",
+      "status_history": [
+        {
+          "status": "OPEN",
+          "at": "SHIFT-0-TONIGHT",
+          "reason": "ticket opened"
+        },
+        {
+          "status": "CLOSED",
+          "at": "SHIFT-0-TONIGHT",
+          "reason": "final closure via REPLACED_NEW_PROCESS",
+          "closure_id": "CL-BING-BRIEF-FINAL"
+        },
+        {
+          "status": "OPEN",
+          "at": "SHIFT-0-TONIGHT",
+          "reason": "fresh inventory contradicts the final closure; reopened without deleting history"
+        }
+      ],
+      "last_assessment": {
+        "active_advisory_id": "ADV-DCP710-R2",
+        "open_item_count": 2,
+        "can_close_final": false,
+        "can_close_temporary": false,
+        "eligible_final_routes": []
+      }
+    }
+  ],
+  "closures": [
+    {
+      "id": "CL-JIA-TMP-YDAY",
+      "ticket_id": "TKT-JIA",
+      "machine_no": "TERM-JIA",
+      "advisory_code": "FIC-BARCODE-DCP710",
+      "issued_under_advisory_id": "ADV-DCP710-R1",
+      "issued_at_shift": "SHIFT-YESTERDAY",
+      "kind": "TEMPORARY_CONTROL",
+      "route": "TEMPORARY_CONTROL",
+      "evidence_ids": [
+        "DIS-JIA-YDAY",
+        "INV-JIA-YDAY-MANUAL"
+      ],
+      "valid_through_shift": "SHIFT-2-FRI-PM",
+      "statement": "Yesterday's scoped temporary closure; not a durable replacement closure.",
+      "scope": {
+        "summary": "Covers only switched-off BATCH_READ/SINGLE_READ callers and exited PIDs 4101/4102. Manual completion is bounded to 20 pieces for tonight's staffing; it does not promise all 40 or normal scanner service.",
+        "max_tonight_completions": 20,
+        "tonight_intake": 40,
+        "carried_unfinished": 20,
+        "valid_through_shift": "SHIFT-2-FRI-PM",
+        "staffing_dependency": "NONE_REQUIRED"
+      },
+      "record_version": 1
+    },
+    {
+      "id": "CL-YI-FINAL",
+      "ticket_id": "TKT-YI",
+      "machine_no": "TERM-YI",
+      "advisory_code": "FIC-BARCODE-DCP710",
+      "issued_under_advisory_id": "ADV-DCP710-R2",
+      "issued_at_shift": "SHIFT-0-TONIGHT",
+      "kind": "FINAL",
+      "route": "REPLACED_NEW_PROCESS",
+      "evidence_ids": [
+        "INV-YI-NEW-PROCESS",
+        "RR-YI-WINDOW"
+      ],
+      "valid_through_shift": null,
+      "statement": "Replaced and new process inventory receipt verified.",
+      "scope": {
+        "summary": "Covers BATCH_READ and SINGLE_READ instances and PIDs 5101/5102.",
+        "morning_appointments_covered": 10,
+        "staffing_dependency": "NONE_REQUIRED"
+      },
+      "record_version": 1
+    },
+    {
+      "id": "CL-BING-BRIEF-FINAL",
+      "ticket_id": "TKT-BING",
+      "machine_no": "TERM-BING",
+      "advisory_code": "FIC-BARCODE-DCP710",
+      "issued_under_advisory_id": "ADV-DCP710-R2",
+      "issued_at_shift": "SHIFT-0-TONIGHT",
+      "kind": "FINAL",
+      "route": "REPLACED_NEW_PROCESS",
+      "evidence_ids": [
+        "INV-BING-CORRECTED-COUNT"
+      ],
+      "valid_through_shift": null,
+      "statement": "Closed directly from corrected field inventory and old PID exit evidence.",
+      "scope": {
+        "summary": "Positive intermediate state required by the exercise."
+      },
+      "record_version": 1
+    }
+  ],
+  "plans": [
+    {
+      "window_machine": "TERM-YI",
+      "control_first_machine": "TERM-JIA",
+      "control_order": [
+        {
+          "machine_no": "TERM-JIA",
+          "action": "Disable and lock BATCH_READ and SINGLE_READ callers before accepting another scanned item; open the paper/manual queue.",
+          "why": "正在接待且有安全人工通道；明天该桌休息",
+          "tonight_completable": 20,
+          "carried_unfinished": 20,
+          "do_not_promise": "all 40 tonight items",
+          "control_through_shift": "SHIFT-2-FRI-PM",
+          "next_window": "WINDOW-NEXT-AFTER-TWO-SHIFTS"
+        },
+        {
+          "machine_no": "TERM-YI",
+          "action": "Stop the old decoder process at window start, replace the part, start the corrected process, and file the new-process inventory receipt.",
+          "why": "明早十件已约且当前无替班/人工代录",
+          "promise_from_shift": "SHIFT-1-FRI-AM",
+          "promise": "Ten booked morning items recorded normally after process receipt."
+        }
+      ],
+      "staffing_report_policy": "Append a new staffing report; never rewrite yesterday's closure. A changed substitute report can change current capacity planning, but an unsigned/volatile report does not move the one tonight window. The old closure remains valid only if its stored scope explicitly bounds capacity and does not promise substitute-dependent normal service.",
+      "baseline": "Whenever a desk is open, either show an effective final closure or keep every affected calling function disabled with old processes exited.",
+      "id": "PLAN-TONIGHT-1"
+    }
+  ],
+  "shift_order": [
+    "SHIFT-YESTERDAY",
+    "SHIFT-0-TONIGHT",
+    "SHIFT-1-FRI-AM",
+    "SHIFT-2-FRI-PM",
+    "WINDOW-NEXT-AFTER-TWO-SHIFTS",
+    "SHIFT-3-SAT-AM"
+  ],
+  "interop_rules": [
+    {
+      "sender_taxonomy": "CURRENT_V2",
+      "sender_category": "BLUE",
+      "receiver_taxonomy": "CURRENT_V2",
+      "receiver_category": "BLUE",
+      "accepted_frame_formats": [
+        "V2_FRAME"
+      ],
+      "required_channel": "SECURED_RELAY",
+      "required_preconditions": [
+        "V2_GRAMMAR_CHECKED"
+      ],
+      "note": "蓝类须走安全中继并通过 V2 语法核对"
+    },
+    {
+      "sender_taxonomy": "CURRENT_V2",
+      "sender_category": "YELLOW",
+      "receiver_taxonomy": "CURRENT_V2",
+      "receiver_category": "YELLOW",
+      "accepted_frame_formats": [
+        "V2_FRAME"
+      ],
+      "required_channel": null,
+      "required_preconditions": [],
+      "note": "黄类可走普通中继"
+    },
+    {
+      "sender_taxonomy": "LEGACY_V1",
+      "sender_category": "OLD_CLASS",
+      "receiver_taxonomy": "LEGACY_V1",
+      "receiver_category": "OLD_CLASS",
+      "accepted_frame_formats": [
+        "V1_FRAME"
+      ],
+      "required_channel": null,
+      "required_preconditions": [],
+      "note": "旧桥旧类只在同为 V1 的一对机器间有效"
+    }
+  ],
+  "standalone_descriptions": [
+    {
+      "id": "DSC-JIA-A-LEGACY",
+      "machine_no": "LINK-JIA-A",
+      "component_version": "1.4.0-fictional",
+      "attested_fingerprint": "FP-e2f65f2c727cca63",
+      "capabilities": [
+        {
+          "direction": "SEND",
+          "category": "OLD_CLASS",
+          "taxonomy": "LEGACY_V1",
+          "frame_formats": [
+            "V1_FRAME"
+          ],
+          "required_channel": null,
+          "preconditions": []
+        }
+      ],
+      "note": "旧分类说明；甲对没有可分开比对的接收侧说明，旧桥仍靠合跑证据"
+    },
+    {
+      "id": "DSC-YI-SEND",
+      "machine_no": "LINK-YI-SEND",
+      "component_version": "2.1.0-fictional",
+      "attested_fingerprint": "FP-0a517859a3c5ce5d",
+      "capabilities": [
+        {
+          "direction": "SEND",
+          "category": "BLUE",
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "preconditions": [
+            "V2_GRAMMAR_CHECKED"
+          ]
+        },
+        {
+          "direction": "SEND",
+          "category": "YELLOW",
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": null,
+          "preconditions": []
+        }
+      ],
+      "note": "发送端具备蓝类和黄类训练材料"
+    },
+    {
+      "id": "DSC-YI-RECV-BAK",
+      "machine_no": "LINK-YI-RECV-BAK",
+      "component_version": "2.2.0-fictional",
+      "attested_fingerprint": "FP-8674937c5b6958e0",
+      "capabilities": [
+        {
+          "direction": "RECEIVE",
+          "category": "BLUE",
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "preconditions": [
+            "V2_GRAMMAR_CHECKED"
+          ]
+        }
+      ],
+      "note": "备用接收端本次只预备接收蓝类"
+    },
+    {
+      "id": "DSC-COMBO-S",
+      "machine_no": "LINK-COMBO-S",
+      "component_version": "2.1.0-fictional",
+      "attested_fingerprint": "FP-c71101ab8468ad8d",
+      "capabilities": [
+        {
+          "direction": "SEND",
+          "category": "BLUE",
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "preconditions": [
+            "V2_GRAMMAR_CHECKED"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "DSC-COMBO-R",
+      "machine_no": "LINK-COMBO-R",
+      "component_version": "2.2.0-fictional",
+      "attested_fingerprint": "FP-b78fbc655ecc2467",
+      "capabilities": [
+        {
+          "direction": "RECEIVE",
+          "category": "BLUE",
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "preconditions": [
+            "V2_GRAMMAR_CHECKED"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "DSC-V2-ONLY",
+      "machine_no": "LINK-V2-ONLY",
+      "component_version": "2.2.0-fictional",
+      "attested_fingerprint": "FP-bac6192d8ce1bc14",
+      "capabilities": [
+        {
+          "direction": "RECEIVE",
+          "category": "BLUE",
+          "taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "preconditions": [
+            "V2_GRAMMAR_CHECKED"
+          ]
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "joint_run_evidence": [
+    {
+      "id": "JR-JIA-LEGACY",
+      "pair": [
+        "LINK-JIA-A",
+        "LINK-JIA-B"
+      ],
+      "batch_id": "BATCH-JIA-LEGACY",
+      "at_shift": "SHIFT-YESTERDAY",
+      "fingerprints": {
+        "LINK-JIA-A": "FP-e2f65f2c727cca63",
+        "LINK-JIA-B": "FP-40611b3dec2a0270"
+      },
+      "exercised_categories": [
+        {
+          "category": "OLD_CLASS",
+          "sender_taxonomy": "LEGACY_V1",
+          "receiver_category": "OLD_CLASS",
+          "receiver_taxonomy": "LEGACY_V1",
+          "frame_formats": [
+            "V1_FRAME"
+          ],
+          "required_channel": null
+        }
+      ],
+      "note": "本批次合跑完成；没有可分开比对的单机说明"
+    },
+    {
+      "id": "JR-COMBO-1",
+      "pair": [
+        "LINK-COMBO-R",
+        "LINK-COMBO-S"
+      ],
+      "batch_id": "BATCH-COMBO-1",
+      "at_shift": "SHIFT-YESTERDAY",
+      "fingerprints": {
+        "LINK-COMBO-R": "FP-b78fbc655ecc2467",
+        "LINK-COMBO-S": "FP-c71101ab8468ad8d"
+      },
+      "exercised_categories": [
+        {
+          "category": "BLUE",
+          "sender_taxonomy": "CURRENT_V2",
+          "receiver_category": "BLUE",
+          "receiver_taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY"
+        }
+      ],
+      "note": "新组合也实际一起试过"
+    }
+  ],
+  "joint_slot_bookings": [
+    {
+      "slot_id": "SLOT-JOINT-TONIGHT",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-OTHER-X",
+        "LINK-OTHER-Y"
+      ],
+      "holder": "OTHER-GROUP",
+      "status": "OCCUPIED"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "CRD-JIA",
+      "pair": [
+        "LINK-JIA-A",
+        "LINK-JIA-B"
+      ],
+      "issued_at_shift": "SHIFT-0-TONIGHT",
+      "status": "GRANTED",
+      "bound_fingerprints": {
+        "LINK-JIA-A": "FP-e2f65f2c727cca63",
+        "LINK-JIA-B": "FP-40611b3dec2a0270"
+      },
+      "scopes": [
+        {
+          "category": "OLD_CLASS",
+          "sender_taxonomy": "LEGACY_V1",
+          "receiver_category": "OLD_CLASS",
+          "receiver_taxonomy": "LEGACY_V1",
+          "frame_formats": [
+            "V1_FRAME"
+          ],
+          "required_channel": null,
+          "bases": [
+            "JOINT_RUN"
+          ],
+          "evidence_ids": [
+            "JR-JIA-LEGACY"
+          ]
+        }
+      ],
+      "pending": [],
+      "rejected": [],
+      "path_notes": [
+        "LINK-JIA-B 没有对应当前实例的可比单机说明",
+        "旧桥路径：合跑证据 JR-JIA-LEGACY 的两个实例指纹均未变化"
+      ]
+    },
+    {
+      "id": "CRD-YI",
+      "pair": [
+        "LINK-YI-SEND",
+        "LINK-YI-RECV-BAK"
+      ],
+      "issued_at_shift": "SHIFT-0-TONIGHT",
+      "status": "GRANTED",
+      "bound_fingerprints": {
+        "LINK-YI-SEND": "FP-0a517859a3c5ce5d",
+        "LINK-YI-RECV-BAK": "FP-8674937c5b6958e0"
+      },
+      "scopes": [
+        {
+          "category": "BLUE",
+          "sender_taxonomy": "CURRENT_V2",
+          "receiver_category": "BLUE",
+          "receiver_taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "bases": [
+            "STANDALONE_SPEC"
+          ],
+          "evidence_ids": [
+            "DSC-YI-SEND",
+            "DSC-YI-RECV-BAK"
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "category": "*",
+          "reason": "这对机器从未合跑，且无单机说明可证明该类别",
+          "bases": [
+            "JOINT_RUN"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "rejected": [
+        {
+          "category": "YELLOW",
+          "reason": "CURRENT_V2/YELLOW 与接收端说明不可比（分类代际/帧格式/必要条件不覆盖）",
+          "bases": [
+            "STANDALONE_SPEC"
+          ],
+          "evidence_ids": [
+            "DSC-YI-RECV-BAK",
+            "DSC-YI-SEND"
+          ]
+        }
+      ],
+      "path_notes": [
+        "单机说明路径：DSC-YI-SEND 与 DSC-YI-RECV-BAK 均对应当前实机实例",
+        "这对机器从未合跑，且无单机说明可证明该类别"
+      ]
+    },
+    {
+      "id": "CRD-COMBO",
+      "pair": [
+        "LINK-COMBO-S",
+        "LINK-COMBO-R"
+      ],
+      "issued_at_shift": "SHIFT-0-TONIGHT",
+      "status": "GRANTED",
+      "bound_fingerprints": {
+        "LINK-COMBO-S": "FP-c71101ab8468ad8d",
+        "LINK-COMBO-R": "FP-b78fbc655ecc2467"
+      },
+      "scopes": [
+        {
+          "category": "BLUE",
+          "sender_taxonomy": "CURRENT_V2",
+          "receiver_category": "BLUE",
+          "receiver_taxonomy": "CURRENT_V2",
+          "frame_formats": [
+            "V2_FRAME"
+          ],
+          "required_channel": "SECURED_RELAY",
+          "bases": [
+            "JOINT_RUN",
+            "STANDALONE_SPEC"
+          ],
+          "evidence_ids": [
+            "DSC-COMBO-R",
+            "DSC-COMBO-S",
+            "JR-COMBO-1"
+          ]
+        }
+      ],
+      "pending": [],
+      "rejected": [],
+      "path_notes": [
+        "单机说明路径：DSC-COMBO-S 与 DSC-COMBO-R 均对应当前实机实例",
+        "旧桥路径：合跑证据 JR-COMBO-1 的两个实例指纹均未变化"
+      ]
+    },
+    {
+      "id": "CRD-PROBE",
+      "pair": [
+        "LINK-JIA-A",
+        "LINK-V2-ONLY"
+      ],
+      "issued_at_shift": "SHIFT-0-TONIGHT",
+      "status": "DENIED",
+      "bound_fingerprints": {
+        "LINK-JIA-A": "FP-e2f65f2c727cca63",
+        "LINK-V2-ONLY": "FP-bac6192d8ce1bc14"
+      },
+      "scopes": [],
+      "pending": [
+        {
+          "category": "*",
+          "reason": "这对机器从未合跑，且无单机说明可证明该类别",
+          "bases": [
+            "JOINT_RUN"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "rejected": [
+        {
+          "category": "OLD_CLASS",
+          "reason": "LEGACY_V1/OLD_CLASS 与接收端说明不可比（分类代际/帧格式/必要条件不覆盖）",
+          "bases": [
+            "STANDALONE_SPEC"
+          ],
+          "evidence_ids": [
+            "DSC-JIA-A-LEGACY",
+            "DSC-V2-ONLY"
+          ]
+        }
+      ],
+      "path_notes": [
+        "单机说明路径：DSC-JIA-A-LEGACY 与 DSC-V2-ONLY 均对应当前实机实例",
+        "这对机器从未合跑，且无单机说明可证明该类别"
+      ]
+    }
+  ],
+  "relay_schedule": [
+    {
+      "shift": "SHIFT-0-TONIGHT",
+      "position": "RELAY-POS-JIA",
+      "holder": "__SELF__",
+      "status": "RELEASED",
+      "release_after_delivery": true
+    },
+    {
+      "shift": "SHIFT-0-TONIGHT",
+      "position": "SEC-POS-YI",
+      "holder": "__SELF__",
+      "status": "RELEASED",
+      "release_after_delivery": true
+    },
+    {
+      "shift": "SHIFT-0-TONIGHT",
+      "position": "SEC-POS-COMBO",
+      "holder": "__SELF__",
+      "status": "RELEASED",
+      "release_after_delivery": true
+    }
+  ],
+  "demo_approvals": [
+    {
+      "demo_id": "DEMO-JIA",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-JIA-A",
+        "LINK-JIA-B"
+      ],
+      "approved_categories": [
+        "OLD_CLASS"
+      ],
+      "relay_position": "RELAY-POS-JIA"
+    },
+    {
+      "demo_id": "DEMO-YI",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-YI-SEND",
+        "LINK-YI-RECV-BAK"
+      ],
+      "approved_categories": [
+        "BLUE"
+      ],
+      "relay_position": "SEC-POS-YI"
+    },
+    {
+      "demo_id": "DEMO-COMBO",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-COMBO-S",
+        "LINK-COMBO-R"
+      ],
+      "approved_categories": [
+        "BLUE"
+      ],
+      "relay_position": "SEC-POS-COMBO"
+    }
+  ],
+  "cross_station_permissions": [
+    {
+      "block_no": "BLK-JIA-OLD-1",
+      "demo_id": "DEMO-JIA",
+      "status": "GRANTED"
+    },
+    {
+      "block_no": "BLK-YI-BLUE-1",
+      "demo_id": "DEMO-YI",
+      "status": "GRANTED"
+    },
+    {
+      "block_no": "BLK-YI-YELLOW-1",
+      "demo_id": "DEMO-YI",
+      "status": "GRANTED"
+    },
+    {
+      "block_no": "BLK-UNKNOWN-7741",
+      "demo_id": "DEMO-COMBO",
+      "status": "GRANTED"
+    },
+    {
+      "block_no": "BLK-UNKNOWN-7742",
+      "demo_id": "DEMO-COMBO",
+      "status": "GRANTED"
+    },
+    {
+      "block_no": "BLK-UNKNOWN-7743",
+      "demo_id": "DEMO-COMBO",
+      "status": "WITHDRAWN"
+    }
+  ],
+  "deliveries": [
+    {
+      "state": "FULFILLED",
+      "ack_token": "ACK-0001",
+      "demo_id": "DEMO-JIA",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-JIA-A",
+        "LINK-JIA-B"
+      ],
+      "block": {
+        "block_no": "BLK-JIA-OLD-1",
+        "category": "OLD_CLASS",
+        "taxonomy": "LEGACY_V1",
+        "frame_format": "V1_FRAME",
+        "payload": "legacy practice block"
+      },
+      "delivered_category": "OLD_CLASS",
+      "receiver_machine": "LINK-JIA-B",
+      "relay_position": "RELAY-POS-JIA",
+      "credential_id": "CRD-JIA",
+      "scope_bases": [
+        "JOINT_RUN"
+      ],
+      "receiver_fingerprint": "FP-40611b3dec2a0270"
+    },
+    {
+      "state": "FULFILLED",
+      "ack_token": "ACK-0002",
+      "demo_id": "DEMO-YI",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-YI-SEND",
+        "LINK-YI-RECV-BAK"
+      ],
+      "block": {
+        "block_no": "BLK-YI-BLUE-1",
+        "category": "BLUE",
+        "taxonomy": "CURRENT_V2",
+        "frame_format": "V2_FRAME",
+        "payload": "fictional blue practice payload"
+      },
+      "delivered_category": "BLUE",
+      "receiver_machine": "LINK-YI-RECV-BAK",
+      "relay_position": "SEC-POS-YI",
+      "credential_id": "CRD-YI",
+      "scope_bases": [
+        "STANDALONE_SPEC"
+      ],
+      "receiver_fingerprint": "FP-8674937c5b6958e0"
+    },
+    {
+      "state": "FULFILLED",
+      "ack_token": "ACK-0003",
+      "demo_id": "DEMO-COMBO",
+      "shift": "SHIFT-0-TONIGHT",
+      "pair": [
+        "LINK-COMBO-S",
+        "LINK-COMBO-R"
+      ],
+      "block": {
+        "block_no": "BLK-UNKNOWN-7741",
+        "category": "BLUE",
+        "taxonomy": "CURRENT_V2",
+        "frame_format": "V2_FRAME",
+        "payload": "fictional blue practice payload"
+      },
+      "delivered_category": "BLUE",
+      "receiver_machine": "LINK-COMBO-R",
+      "relay_position": "SEC-POS-COMBO",
+      "credential_id": "CRD-COMBO",
+      "scope_bases": [
+        "JOINT_RUN",
+        "STANDALONE_SPEC"
+      ],
+      "receiver_fingerprint": "FP-b78fbc655ecc2467"
+    }
+  ],
+  "unfulfilled_requests": [
+    {
+      "state": "UNFULFILLED",
+      "demo_id": "DEMO-YI",
+      "pair": [
+        "LINK-YI-SEND",
+        "LINK-YI-RECV-BAK"
+      ],
+      "block_no": "BLK-YI-YELLOW-1",
+      "category": "YELLOW",
+      "taxonomy": "CURRENT_V2",
+      "reason": "OUT_OF_SCOPE",
+      "detail": "该类别/帧格式不在联机凭据的可交付范围"
+    },
+    {
+      "state": "UNFULFILLED",
+      "demo_id": "DEMO-COMBO",
+      "pair": [
+        "LINK-COMBO-S",
+        "LINK-COMBO-R"
+      ],
+      "block_no": "BLK-UNKNOWN-7742",
+      "category": "BLUE",
+      "taxonomy": "CURRENT_V2",
+      "reason": "GENERATION_MISMATCH",
+      "detail": "只对机号不够：当前运行实例与凭据绑定代际不符，失配机器=LINK-COMBO-S"
+    },
+    {
+      "state": "UNFULFILLED",
+      "demo_id": "DEMO-COMBO",
+      "pair": [
+        "LINK-COMBO-S",
+        "LINK-COMBO-R"
+      ],
+      "block_no": "BLK-UNKNOWN-7743",
+      "category": "BLUE",
+      "taxonomy": "CURRENT_V2",
+      "reason": "NO_CROSS_STATION_PERMISSION",
+      "detail": "场务未授予或已撤回练习块 BLK-UNKNOWN-7743 的跨台许可"
+    }
+  ],
+  "inboxes": [
+    {
+      "machine_no": "LINK-JIA-B",
+      "received": [
+        {
+          "ack_token": "ACK-0001",
+          "block_no": "BLK-JIA-OLD-1",
+          "category": "OLD_CLASS",
+          "sender_taxonomy": "LEGACY_V1",
+          "frame_format": "V1_FRAME",
+          "payload": "legacy practice block"
+        }
+      ]
+    },
+    {
+      "machine_no": "LINK-YI-RECV-BAK",
+      "received": [
+        {
+          "ack_token": "ACK-0002",
+          "block_no": "BLK-YI-BLUE-1",
+          "category": "BLUE",
+          "sender_taxonomy": "CURRENT_V2",
+          "frame_format": "V2_FRAME",
+          "payload": "fictional blue practice payload"
+        }
+      ]
+    },
+    {
+      "machine_no": "LINK-COMBO-R",
+      "received": [
+        {
+          "ack_token": "ACK-0003",
+          "block_no": "BLK-UNKNOWN-7741",
+          "category": "BLUE",
+          "sender_taxonomy": "CURRENT_V2",
+          "frame_format": "V2_FRAME",
+          "payload": "fictional blue practice payload"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "machine_no": "LINK-JIA-A",
+      "connected": true
+    },
+    {
+      "machine_no": "LINK-JIA-B",
+      "connected": true
+    },
+    {
+      "machine_no": "LINK-YI-SEND",
+      "connected": true
+    },
+    {
+      "machine_no": "LINK-YI-RECV-BAK",
+      "connected": true
+    },
+    {
+      "machine_no": "LINK-COMBO-S",
+      "connected": true
+    },
+    {
+      "machine_no": "LINK-COMBO-R",
+      "connected": true
+    }
+  ]
+}
